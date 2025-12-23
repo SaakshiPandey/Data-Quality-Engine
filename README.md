@@ -1,70 +1,190 @@
-# Getting Started with Create React App
+# Automated Dataset Quality Scoring & Preprocessing Pipeline (DQE-X)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A **production-grade, ML-ready data preparation system** that evaluates dataset quality, detects data risks, and executes preprocessing steps with full **transparency, reversibility, and version control**.
 
-## Available Scripts
+This project acts as a **pre-model quality gate** before any machine learning training begins.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Key Highlights
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Automated Dataset Quality Score (**0–100**)
+- Feature-level diagnostics & risk analysis
+- Leakage & multicollinearity detection
+- Actionable preprocessing recommendations
+- One-click execution with live feedback
+- Undo & rollback support (dataset versioning)
+- Before vs After quality comparison
+- Downloadable cleaned datasets
+- Auto-generated **PDF & JSON reports**
+- Minimal, professional UI (**React + MUI**)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🧠 Why This Project Matters
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Poor data quality is one of the top reasons ML models fail in production.  
+**DQE-X ensures:**
 
-### `npm run build`
+- No silent data leakage
+- No destructive preprocessing without user consent
+- Full auditability of every transformation
+- Quantified improvement in dataset quality
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This mirrors how **enterprise ML pipelines** handle data validation and preprocessing.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🏗️ System Architecture
 
-### `npm run eject`
+```bash 
+Frontend (React + MUI)
+↓ REST API
+Backend (FastAPI)
+├── Quality Scoring Engine
+├── Risk & Leakage Detection
+├── Recommendation Engine
+├── Execution Engine
+├── Versioning & Rollback
+└── Report Generator
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔄 End-to-End Workflow
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Upload CSV Dataset  
+2. Optional Target Column Selection  
+3. Schema & Type Validation  
+4. Quality Evaluation  
+5. Risk & Leakage Detection  
+6. Dataset Quality Score (0–100)  
+7. Actionable Recommendations  
+8. Execution Mode (Optional)  
+9. Undo / Rollback (Any Time)  
+10. Re-scoring After Preprocessing  
+11. Final Report & Downloads  
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🧪 Dataset Quality Metrics
 
-## Learn More
+The quality score is computed using **weighted metrics**:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Missing Value Ratio
+- Duplicate Records
+- Low Variance Features
+- Skewness
+- Class Imbalance
+- Multicollinearity (VIF)
+- Target Leakage Risk
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Each feature is labeled as:
 
-### Code Splitting
+- ✅ **Safe**
+- ⚠️ **Needs Cleaning**
+- 🔴 **High Risk**
+- 🚨 **Leakage-Prone**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## ⚙️ Supported Preprocessing Actions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Category | Techniques |
+|--------|-----------|
+| Missing Values | Mean, Median, Mode |
+| Skewness | Log Transform |
+| Scaling | StandardScaler |
+| Leakage | Feature Removal |
+| Redundancy | Feature Dropping |
+| Multicollinearity | Drop or Transform (User Choice) |
 
-### Making a Progressive Web App
+⚠️ **Destructive actions always require explicit user confirmation.**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 📄 Reports & Artifacts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+After execution, the system generates:
 
-### Deployment
+- 📄 **PDF Report** (Human-readable)
+- 📦 **JSON Report** (Pipeline integration)
+- 📊 Execution Log
+- 🗂️ Versioned CSV Datasets
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## 🖥️ Frontend Tech Stack
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- React
+- Material UI (MUI)
+- Axios
+- Modular Component Architecture
+
+---
+
+## 🔧 Backend Tech Stack
+
+- Python
+- FastAPI
+- Pandas / NumPy
+- ReportLab (PDF generation)
+- Pydantic
+- RESTful API design
+
+---
+
+## ▶️ Running Locally
+
+### Backend
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate   # Windows
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+Swagger UI: http://127.0.0.1:8000/docs
+```
+
+### Frontend
+
+```bash
+Frontend
+cd frontend
+npm install
+npm start
+```
+
+## 🧩 Design Principles
+
+- Transparency over automation  
+- Reversibility by default  
+- No silent data loss  
+- Human-in-the-loop preprocessing  
+- Production-ready API contracts  
+
+---
+
+## 🌱 Future Enhancements
+
+- Batch execution of safe actions  
+- Dataset diff visualization  
+- ML-model readiness scoring  
+- Cloud deployment (Docker + AWS/GCP)  
+- Support for Parquet & Excel  
+
+---
+
+## 👤 Author
+
+**Saakshi Pandey**  
+Machine Learning & Data Engineering Enthusiast  
+
+- 🔗 GitHub: https://github.com/SaakshiPandey  
+- 🔗 LinkedIn: https://linkedin.com/in/saakshi-pandey  
+
+---
+
+## ⭐ If you find this useful
+
+Star the repository ⭐  
+Feedback and contributions are welcome!
