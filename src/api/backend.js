@@ -1,14 +1,21 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL?.replace(/\/$/, "");
 
-// Axios instance
+if (!API_BASE_URL) {
+  throw new Error(
+    "REACT_APP_API_BASE_URL is not defined. Check your environment variables."
+  );
+}
+
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
-    "Content-Type": "application/json"
-  }
+    "Content-Type": "application/json",
+  },
 });
+
+export default api;
 
 /* ================================
    DATASET UPLOAD
